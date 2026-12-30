@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Wach katbghini? ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            height: 100dvh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+            touch-action: manipulation;
+        }
+
+        .container {
+            background: #1e1e1e;
+            padding: 30px 25px;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid #333;
+            max-width: 380px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cat-box {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #252525;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.25);
+            border: 1.5px solid #ff4d6d33;
+        }
+
+        .cat-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 25px;
+            margin-bottom: 25px;
+            color: #ffccd5;
+            font-weight: 700;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 55px;
+            position: relative;
+        }
+
+        button {
+            padding: 13px 34px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 18px rgba(255, 77, 109, 0.45);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            z-index: 2;
+        }
+
+        #yesBtn:hover, #yesBtn:active {
+            background-color: #ff2a55;
+            transform: scale(1.08);
+        }
+
+        #noBtn {
+            background-color: #3a3a3a;
+            color: #e0e0e0;
+            z-index: 10;
+            /* Sir dyal l-haraka l-smooth */
+            transition: transform 0.38s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="cat-box">
+            <!-- Tswira dyal l-qetta cute b 3inin pleading 🥺 -->
+            <img src="cat.jpg" alt="Cute Pleading Cat" class="cat-img" id="catImg">
+        </div>
+
+        <h1>Wach katbghini ?? 🥺</h1>
+        
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const targetWebsite = "https://yahyamaaiouass-del.github.io/for.you.fati/";
+
+        
+        
+        function moveButtonSmoothly() {
+            const btnRect = noBtn.getBoundingClientRect();
+            const pad = 20;
+
+            // L-hudud fin yqder yahrb (ma-ykhrejch mn l-ecran)
+            const maxX = window.innerWidth - btnRect.width - pad;
+            const maxY = window.innerHeight - btnRect.height - pad;
+
+            // I7datyat jdad random
+            const targetX = Math.max(pad, Math.random() * maxX);
+            const targetY = Math.max(pad, Math.random() * maxY);
+
+            // Kanhsbo chhal khassu yt7arek mn blasto l-asliya
+            const currentTransform = new DOMMatrix(getComputedStyle(noBtn).transform);
+            const deltaX = targetX - btnRect.left + currentTransform.m41;
+            const deltaY = targetY - btnRect.top + currentTransform.m42;
+
+            noBtn.style.transform = `translate3d(${deltaX}px, ${deltaY}px, 0)`;
+        }
+
+        // Khdam f l-PC (souris)
+        noBtn.addEventListener('pointerenter', (e) => {
+            if (e.pointerType === 'mouse') {
+                moveButtonSmoothly();
+            }
+        });
+
+        // Khdam f t-telephone (touch)
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButtonSmoothly();
+        }, { passive: false });
+
+        // Ila chi wa7d 7awel yzreb w yclicki bzerba
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButtonSmoothly();
+        });
+
+        // Mli katcliqui 3la Yes kidik direct l s-site dyalk
+        yesBtn.addEventListener('click', () => {
+            window.location.href = targetWebsite;
+        });
+    </script>
+
+</body>
+</html>
